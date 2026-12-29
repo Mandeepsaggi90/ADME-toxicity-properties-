@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QADME-Tox | Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery</title>
 <meta name="description" content="Explore the four-stage QADME-Tox workflow, an interactive quantum kernel, and published comparisons of molecular property classifiers in JCIM.">
-<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm6"><script defer src="assets/qadme/metrics.js?v=qsvm6"></script><script defer src="assets/qadme/page.js?v=qsvm6"></script><script defer src="assets/qadme/molecules.js"></script>
-<script defer src="assets/qadme/inference.js?v=qsvm6"></script><script defer src="assets/qadme/models.js?v=qsvm6"></script><script defer src="assets/qadme/archive.js?v=qsvm6"></script><script defer src="assets/qadme/lab.js?v=qsvm6"></script></head>
+<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm7"><script defer src="assets/qadme/metrics.js?v=qsvm7"></script><script defer src="assets/qadme/page.js?v=qsvm7"></script><script defer src="assets/qadme/molecules.js"></script>
+<script defer src="assets/qadme/inference.js?v=qsvm7"></script><script defer src="assets/qadme/models.js?v=qsvm7"></script><script defer src="assets/qadme/archive.js?v=qsvm7"></script><script defer src="assets/qadme/lab.js?v=qsvm7"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 13L18 6l12 7v14l-12 6L6 26zM6 26l24-13M18 6v27" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="30" cy="13" r="5" fill="#0097b4"/><circle cx="30" cy="27" r="4"/><circle cx="18" cy="33" r="4"/><circle cx="6" cy="26" r="5" fill="#0097b4"/></svg>QADME-Tox</a>
 <div id="links"><a href="#framework">Framework</a><a href="#methods">Methods</a><a href="#kernel">QSVM demo</a><a href="#results">Results</a><a href="#hardware">IBM hardware</a><a href="#citation">Citation</a></div>
@@ -21,6 +21,7 @@
 <div class="actions">
 <a href="https://doi.org/10.1021/acs.jcim.3c01079"><svg><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h5"/></svg>Paper ↗</a>
 <a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo"><svg><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21"/></svg>Code ↗</a>
+<a href="#datasets"><svg aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Datasets</a>
 <a href="#cover"><svg><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 19 5-5 3 3 5-6 5 6"/></svg>Cover art</a>
 <a href="#citation"><svg><path d="M8 3q-4 0-4 4v2q0 3-3 3 3 0 3 3v2q0 4 4 4M16 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4"/></svg>BibTeX</a></div></div>
 <button id="motion" class="icon" aria-label="Pause molecular illustration">Ⅱ</button>
@@ -36,8 +37,11 @@
 <div class="split reveal"><div><small>01 &nbsp; / &nbsp; The research question</small><h2>How much molecular information can a small circuit retain?</h2></div>
 <div><p>Absorption, distribution, metabolism, excretion and toxicity shape how a drug behaves in the body. We investigated four specific prediction tasks across absorption, metabolism and toxicity.</p>
 <p>Standard molecular fingerprints contain thousands of bits. We asked how well a quantum support vector classifier (QSVC) could separate the classes after compressing those fingerprints to as few as two features.</p></div></div>
+<div id="datasets"><small>Dataset access</small>
+<h3><a class="sourceLink" href="https://tdcommons.ai/" target="_blank" rel="noopener">Therapeutics Data Commons (TDC) ↗</a></h3>
+<p>Choose a dataset below for TDC’s download instructions, Python examples and citations. For the exact training and test files used in this demo, <a class="sourceLink" href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/5b0521fd153b9ba9890d25a9336cf705e60f7168/datasets" target="_blank" rel="noopener">browse the CSV files on GitHub ↗</a>.</p></div>
 <div class="tasks reveal">
-<div><b>HIA</b>Human intestinal absorption</div><div><b>CYP2D6</b>Enzyme substrate status</div><div><b>DILI</b>Drug-induced liver injury</div><div><b>CARC</b>Carcinogenicity</div></div>
+<div><b>HIA</b>Human intestinal absorption<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/adme/#hia-human-intestinal-absorption-hou-et-al" target="_blank" rel="noopener" aria-label="HIA download instructions on TDC">Get data ↗</a></div><div><b>CYP2D6</b>Enzyme substrate status<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/adme/#cyp2d6-substrate-carbon-mangels-et-al" target="_blank" rel="noopener" aria-label="CYP2D6 download instructions on TDC">Get data ↗</a></div><div><b>DILI</b>Drug-induced liver injury<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/tox/#dili-drug-induced-liver-injury" target="_blank" rel="noopener" aria-label="DILI download instructions on TDC">Get data ↗</a></div><div><b>CARC</b>Carcinogenicity<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/tox/#carcinogens" target="_blank" rel="noopener" aria-label="CARC download instructions on TDC">Get data ↗</a></div></div>
 <div class="heading reveal"><small>02 &nbsp; / &nbsp; Methodology</small><h2>From molecular structure to a kernel</h2></div>
 <ol class="steps reveal">
 <li><h3>Encode structure</h3><p>RDKit converts SMILES strings into 2,048-bit fingerprints using molecular paths of up to seven bonds.</p></li>

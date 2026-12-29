@@ -2,6 +2,16 @@
 
 Open the demo's index.html in a browser and select QSVM demo. In the portfolio, open qadme-tox.html#kernel. Everything required for inference is bundled.
 
+
+## Dataset access
+
+[Therapeutics Data Commons (TDC)](https://tdcommons.ai/) provides dataset descriptions, download instructions and citations. The demo uses the [repository train and test CSVs](https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/5b0521fd153b9ba9890d25a9336cf705e60f7168/datasets).
+
+- [HIA · Human intestinal absorption](https://tdcommons.ai/single_pred_tasks/adme/#hia-human-intestinal-absorption-hou-et-al)
+- [CYP2D6 · Enzyme substrate status](https://tdcommons.ai/single_pred_tasks/adme/#cyp2d6-substrate-carbon-mangels-et-al)
+- [DILI · Drug-induced liver injury](https://tdcommons.ai/single_pred_tasks/tox/#dili-drug-induced-liver-injury)
+- [CARC · Carcinogenicity](https://tdcommons.ai/single_pred_tasks/tox/#carcinogens)
+
 ## What the demo does
 
 The first molecule is Mebeverine from HIA test row 0. Follow Data, Encode, Kernel, Train and Predict. Change the training reference to inspect one kernel entry. The classifier always uses every learned support vector, so inspecting a different reference does not change its decision.

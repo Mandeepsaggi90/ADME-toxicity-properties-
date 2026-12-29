@@ -263,3 +263,11 @@ figure button{padding:20px 6px 7px}figcaption,summary{padding:12px;font-size:14p
 .hwKey span:nth-child(5):before{background:linear-gradient(90deg,#a41d24,#f6c0d3)}
 @media(min-width:981px) and (max-width:1150px){#links{gap:16px}}
 @media(max-width:760px){#hardware{padding:16px}.hwChart{grid-template-columns:1fr}.hwKey{justify-content:flex-start}}
+
+#datasets{margin-top:36px}
+#datasets h3{margin:6px 0 10px}
+#datasets+.tasks{margin:20px 0 44px}
+#datasets+.tasks div{display:flex;flex-direction:column;align-items:flex-start}
+.tdcLink{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--blue)}
+.tdcLink:hover{text-decoration:underline}
+@media(max-width:700px){.actions a[href="#datasets"]{grid-column:1/-1;grid-row:3}}
