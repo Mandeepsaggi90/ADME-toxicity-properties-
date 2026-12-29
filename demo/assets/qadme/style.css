@@ -160,3 +160,35 @@ figure button{padding:20px 6px 7px}figcaption,summary{padding:12px;font-size:14p
 .lessonBody h3{font-size:24px}
 }
 @media(min-width:651px){.chapter{padding:72px 0}}#labResults{border-bottom:1px solid var(--line)}#kernel .formula{overflow-wrap:anywhere}
+#jumpPrediction{display:inline-block;color:#98ffed;margin-top:12px;font-weight:600}
+#jumpPrediction:hover{text-decoration:underline}
+.predictionPic{margin-top:10px}
+.engine{border-left:3px solid #62e4dc;padding:9px 14px;background:#0c426277;margin:16px 0;font-size:14px;color:#c7e1f8}
+.engine b,.classPair strong{display:block;font-size:17px;color:white}
+.mathBox{background:#061b3988;border-color:#ffffff33}
+.mathBox>div{padding:0 18px 18px;font-size:14px;color:#d8ecff}
+.classPair,.simGuide,.sampleStrip,.rowScores{display:grid;gap:12px;margin:18px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.classPair>div{background:#ffffff0c;border:1px solid #ffffff22;padding:12px;border-radius:8px;font-size:14px;color:#bfdaf2}
+.verdict{padding:9px;border-radius:8px;background:#1c585d;color:#aaffed;text-align:center;font-weight:600}
+.verdict.miss{background:#743923;color:#fff0de}
+#splitResults>h3{margin-top:28px}
+.simGuide{grid-template-columns:repeat(3,1fr)}
+.simGuide>div,.sampleStrip button,.rowScores>div{border:1px solid #d9e6ef;border-radius:10px;padding:14px;font-size:14px;text-align:left;background:white}
+.simGuide b,.sampleStrip b,.sampleStrip span,.rowScores b{display:block;color:var(--navy);font-size:16px}
+.sampleStrip,.rowScores{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sampleStrip img{width:100%;height:88px;object-fit:contain}
+.sampleStrip button{overflow-wrap:anywhere}
+.sampleStrip button:hover,.sampleStrip button:focus{border-color:var(--blue);box-shadow:0 5px 16px #10497513}
+.sampleStrip span{color:#006e64;font-size:14px;font-weight:600}
+.sampleStrip .miss{color:#a2381d}
+#archive button[aria-pressed=true]{outline:2px solid var(--navy);font-weight:700}
+.fileBreakdown{padding:24px;border-radius:16px;background:#eef6fd;font-weight:400}
+.fileBreakdown p{font-size:16px}
+.fileBreakdown p.fine{font-size:14px;margin-top:8px}
+.rowScores b{font-size:24px}
+.rowScores span,.rowScores i{display:block;height:7px;border-radius:8px;background:#e2eaf4}
+.rowScores i{background:linear-gradient(90deg,#105ab1,#009a9b)}
+@media(max-width:840px){.sampleStrip,.rowScores{grid-template-columns:1fr 1fr}.simGuide{grid-template-columns:1fr}.fileBreakdown{padding:15px}}
+@media(max-width:480px){.classPair strong{font-size:14px}.classPair>div,.sampleStrip button{padding:8px;font-size:13px}.sampleStrip b{font-size:14px}}
+
+#archiveTask{padding:8px 16px;border:1px solid var(--line);border-radius:8px;color:var(--navy);font:inherit;font-weight:600;margin-left:10px}

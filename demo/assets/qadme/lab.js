@@ -7,6 +7,18 @@ const tabs=[...document.querySelectorAll('#lessonNav button')]
 const fixed=n=>n.toFixed(3),pct=n=>(100*n).toFixed(1)+'%'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const bar=(title,n)=>`<div class="prob">${title}<span><i style="width:${100*n}%"></i></span>${pct(n)}</div>`
+function molecule(r,t){
+ const name=esc(r.name.replace(/\.mol$/i,''))
+ return t==='CARC'||t==='DILI'?'Record '+name:name
+}
+function accuracy(set){
+ const correct=set.cm[0][0]+set.cm[1][1]
+ return `${correct} of ${set.count} correct (${pct(correct/set.count)})`
+}
+function className(t,y){
+ if(t==='CYP2D6')return 'Repository class '+y
+ return ['Negative','Positive'][y]+' ('+y+')'
+}
 let stage=0, guided=true, peer=0
 function show(i){
  stage=i
@@ -14,6 +26,9 @@ function show(i){
  const train=m.train.examples, b=train[peer], prob=kernel(b.a,r.a)
  const result=i===4?infer(m,r.a):{terms:[],margin:0}, positive=result.terms.filter(x=>x>0).reduce((a,v)=>a+v,0)
  const test=split.value==='test'
+ const name=molecule(r,t)
+ const outcome=result.label===r.y
+ const splitName=test?'Held-out test':'Training'
  const steps=[
  ['Read one molecule',`SMILES is a line of text that describes atoms and bonds. RDKit draws the structure shown here from that text. The dataset also supplies an answer called Y. ${hint[t]}`,
  `<img class="molPic" src="${base}images/${r.img}" alt="Structure of ${esc(r.name)}"><strong>${esc(r.name)} · Y = ${r.y}</strong><code>${esc(r.smiles)}</code>`,'Encode the molecule'],
@@ -24,13 +39,22 @@ function show(i){
  <div class="labFlow">00 → Encode input → Undo reference → Read</div><div class="formula">K = |⟨φ(ref) | φ(input)⟩|² = ${fixed(prob[0])}</div>${prob.map((v,j)=>bar(['00','01','10','11'][j],v)).join('')}`,'See how training works'],
  ['Learn from training labels',`Before this page opened, we compared each training molecule with every other one. The SVM used this table and the training labels to learn a boundary. It retained ${m.sv.length} influential examples called support vectors. Each has a signed weight. The test labels played no role in fitting the model.`,
  `<small>Full training kernel · ${m.train.count} × ${m.train.count}</small><div id="gram">${train.map((u,j)=>train.map((v,k)=>{const n=kernel(u.a,v.a)[0];return `<button data-pair="${j},${k}" aria-label="Training rows ${u.id} and ${v.id}, similarity ${fixed(n)}" style="background:rgba(77,230,211,${.07+.9*n});color:${n>.55?'#041b36':'white'}">${n.toFixed(2)}</button>`}).join('')).join('')}</div><div id="pair" class="fine">Eight training examples · Select a cell to identify the pair. Brighter means greater overlap.</div>`,'Run inference'],
- ['Check the prediction',`The browser compares this molecule with all ${m.sv.length} support vectors. It multiplies each overlap by its learned weight and adds a constant called the bias. A positive sum gives class 1. A negative sum gives class 0. Only now do we check the prediction against Y.`,
- `<small>Live decision · ${split.value} row ${r.id}</small><div class="labLine">Positive terms <b>+${fixed(positive)}</b></div><div class="labLine">Negative terms <b>${fixed(result.margin-positive-m.bias)}</b></div><div class="labLine">Bias <b>${fixed(m.bias)}</b></div><div class="labLine">Decision score <b>${fixed(result.margin)}</b></div><h3>Predicted ${result.label} &nbsp; · &nbsp; Actual ${r.y}</h3><strong>${result.label===r.y?'Correct classification':'Misclassification'}</strong><p class="fine">${test?'This molecule was held out during training.':'This training example was used to fit the model.'} The score is a signed margin, not a confidence percentage.</p>`,guided?'Try another molecule':'View split results']
+ ['Prediction for '+(t==='DILI'||t==='CARC'?'record '+r.name:r.name.replace(/\.mol$/i,'')),
+ `<p><b>${names[t]}</b><br>${t==='CYP2D6'?'The repository uses liver filenames, so only numeric classes are shown.':('The model places '+name+' in the '+(result.label?'positive':'negative')+' class for '+names[t].toLowerCase()+'.')} The recorded label is ${r.y}.  ${test?'The model never saw this molecule during training.':'This molecule helped train the model, so this is a training check.'}</p>
+ <div class="engine"><small>Demo simulator</small><b>Ideal statevector · 2 qubits</b>Two PCA features · No device noise or sampled measurements</div>
+ <p class="fine"><b>${t} · Entire ${split.value} split</b><br>${accuracy(set)}. This percentage describes the whole split. It gives no confidence estimate for this molecule.</p>
+ <details class="mathBox"><summary>How did the model decide?</summary><div>The SVM compares this input with ${m.sv.length} support vectors. It multiplies each overlap by its learned weight, adds the results and includes a constant called the bias.
+ <div class="labLine">Positive terms <b>+${fixed(positive)}</b></div><div class="labLine">Negative terms <b>${fixed(result.margin-positive-m.bias)}</b></div><div class="labLine">Bias <b>${fixed(m.bias)}</b></div><div class="labLine">Decision score <b>${fixed(result.margin)}</b></div>A score above zero gives class 1. A score below zero gives class 0. Values shown are rounded.</div></details>`,
+ `<small>${t} · ${splitName} · Row ${r.id}</small>
+ <img class="molPic predictionPic" src="${base}images/${r.img}" alt="Structure of ${name}">
+ <b>${name}</b><code>${esc(r.smiles)}</code>
+ <div class="classPair"><div>Model prediction<strong>${className(t,result.label)}</strong></div><div>Dataset label<strong>${className(t,r.y)}</strong></div></div>
+ <div class="verdict ${outcome?'':'miss'}">${outcome?'✓ Correct classification':'× Incorrect classification'}</div>`,guided?'Try another molecule':'View split results']
  ]
  const [title,text,visual,next]=steps[i]
  $('#lessonNum').textContent=(guided?'Guided example':'Explorer')+' · '+t+' / '+split.value+' / '+r.name+' · '+(i+1)+' of 5'
  $('#lessonTitle').textContent=title
- $('#lessonText').innerHTML=`<p>${text}</p><p class="fine">${names[t]} · ${m.train.count} train / ${m.test.count} test${m.excluded?' · One train/test overlap excluded from test':''}</p>`
+ $('#lessonText').innerHTML=i===4?text:`<p>${text}</p><p class="fine">${names[t]} · ${m.train.count} train / ${m.test.count} test${m.excluded?' · One train/test overlap excluded from test':''}</p>`
  $('#lessonVisual').innerHTML='<div>'+visual+'</div>'
  $('#previousStep').disabled=!i
  $('#nextStep').textContent=next+' →'
@@ -80,12 +104,24 @@ function syncResults(){
 }
 function matrix(d,label){
  const [[tn,fp],[fn,tp]]=d.cm
- return `<div><h3>${label} · ${d.count} records</h3><div class="fine">Accuracy ${pct((tn+tp)/d.count)} · Class 1 recall ${pct(tp/(tp+fn))}</div><table><thead><tr><th>Label</th><th>Predict 0</th><th>Predict 1</th></tr></thead><tbody>${d.cm.map((line,j)=>`<tr><th>Actual ${j}</th>${line.map((n,k)=>`<td style="background:rgba(${j===k?'38,189,166':'249,137,92'},${.09+.47*n/(line[0]+line[1])})">${n} <small>${pct(n/(line[0]+line[1]))}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ return `<div><h3>${label} · ${d.count} records</h3><div class="fine">${accuracy(d)}</div><table><thead><tr><th>Label</th><th>Predict 0</th><th>Predict 1</th></tr></thead><tbody>${d.cm.map((line,j)=>`<tr><th>Actual ${j}</th>${line.map((n,k)=>`<td style="background:rgba(${j===k?'38,189,166':'249,137,92'},${.09+.47*n/(line[0]+line[1])})">${n} <small>${pct(n/(line[0]+line[1]))}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 }
 buttons($('#demoTabs'),keys,i=>{
  const t=keys[i],m=qModels[t], saved=savedRuns[t]
+ $('#archiveTask').value=t
  $('#splitResults').innerHTML=`<p>${names[t]} · Teal cells show correct predictions. Orange cells show errors. Percentages run across each row.</p><div class="matrixPair">${matrix(m.train,'Training')+matrix(m.test,'Held-out test')}</div><p class="fine">Training scores describe examples used to fit the model. Test scores measure performance on unseen rows. The explorer shows eight examples per split, while these matrices include every evaluated row. ${m.excluded?'One CARC test structure also appeared in training and was excluded.':''} ${hint[t]}</p>`
+ const simulators={sv:'Statevector',qasm:'QASM',qasmnoise:'Noisy QASM'}
  $('#archiveDetail').textContent=''
+ $('#splitResults').insertAdjacentHTML('beforeend',`<h3>Inspect a test prediction · ${t}</h3><div class="sampleStrip">${m.test.examples.map((r,j)=>{
+  const y=infer(m,r.a).label
+  return `<button data-example="${j}"><img loading="lazy" src="${base}images/${r.img}" alt=""><b>${molecule(r,t)}</b>Predicted ${y} · Label ${r.y}<span class="${y===r.y?'':'miss'}">${y===r.y?'✓ Correct':'× Incorrect'} ↗</span></button>`
+ }).join('')}</div>`)
+ $('#splitResults').onclick=e=>{
+  const btn=e.target.closest('[data-example]')
+  if(!btn)return
+  if(guided){guided=false;$('#labControls').hidden=false;$('#explore').textContent='↻ Restart guided example'}
+  task.value=t;split.value='test';refresh();row.value=btn.dataset.example;openPrediction()
+ }
  const widths=[2,4,8,16,24].filter(n=>n!==24||saved?.sv?.[n])
  $('#archive').innerHTML=saved?`<div class="scroll"><table><thead><tr><th>${t}</th>${widths.map(n=>'<th>'+n+' features</th>').join('')}</tr></thead><tbody>${[['sv','Statevector'],['qasm','QASM'],['qasmnoise','Noisy QASM']].map(([s,name])=>`<tr><th>${name}</th>${widths.map(n=>{
   const a=saved[s]?.[n]
@@ -96,11 +132,27 @@ buttons($('#demoTabs'),keys,i=>{
  $('#archive').onclick=e=>{
   if(!e.target.dataset.run)return
   const [s,n]=e.target.dataset.run.split(',')
-  $('#archiveDetail').textContent=t.toLowerCase()+'_'+s+'_'+n+'comp_results.csv · Recorded accuracy in file order · '+saved[s][n].map(pct).join(' / ')
+  const values=saved[s][n],mean=values.reduce((a,b)=>a+b,0)/values.length
+  $('#archive').querySelectorAll('[data-run]').forEach(btn=>btn.setAttribute('aria-pressed',btn===e.target))
+  $('#archiveDetail').innerHTML=`<div class="fileBreakdown">
+  <small>${t} · ${simulators[s]} simulator · ${n} PCA features</small>
+  <h3>${values.length===4?pct(mean)+' mean accuracy':values.length+' saved rows · No verified grouping'}</h3>
+  <p>Each row measures the share of correct ${names[t].toLowerCase()} classifications in that evaluation. ${values.length===4?'We add the four original scores and divide by four, then round the result.':'These rows may span multiple runs. We show them in file order without averaging.'}</p>
+  <div class="rowScores">${values.map((value,j)=>`<div>CSV row ${j+1}<b>${pct(value)}</b><span><i style="width:${100*value}%"></i></span></div>`).join('')}</div>
+  <code>${t.toLowerCase()}_${s}_${n}comp_results.csv</code>
+  <p class="fine">Source column 1 · ${t==='HIA'?'The HIA file has no header. We interpret column 1 as accuracy because column 2 is its complement and other result files label these columns Acc and Cerror. ':''}The CSV does not identify fold numbers, group sizes or individual molecules. These rows cannot be matched to the live prediction above.</p></div>`
  }
+ $('#archive').querySelector('[data-run="sv,2"]')?.click()
  $('#endpoints').children[endpoints.indexOf(t)].click()
 })
+function openPrediction(){
+ show(4)
+ $('.lesson').scrollIntoView({behavior:'instant'})
+}
+$('#jumpPrediction').onclick=e=>{e.preventDefault();openPrediction()}
+$('#archiveTask').onchange=e=>$('#demoTabs').children[keys.indexOf(e.target.value)].click()
 task.value='HIA'
 split.value='test'
 refresh()
+if(location.hash==='#prediction')show(4)
 })()
