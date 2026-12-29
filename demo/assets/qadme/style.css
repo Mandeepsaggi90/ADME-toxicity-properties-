@@ -271,3 +271,13 @@ figure button{padding:20px 6px 7px}figcaption,summary{padding:12px;font-size:14p
 .tdcLink{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--blue)}
 .tdcLink:hover{text-decoration:underline}
 @media(max-width:700px){.actions a[href="#datasets"]{grid-column:1/-1;grid-row:3}}
+
+#dili-code{scroll-margin-top:90px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,54px);margin:52px 0;padding:clamp(18px,3vw,36px);border:1px solid var(--line);border-radius:18px;background:var(--pale)}
+#dili-code h2{font-size:clamp(25px,3vw,36px);margin:10px 0}
+#dili-code>*,#dili-code img{min-width:0;max-width:100%}
+#dili-code>a{display:block;background:white;border-radius:12px;padding:12px;text-align:center;font-size:14px;font-weight:600;color:var(--blue)}
+#dili-code img{display:block;width:100%;margin-bottom:8px}
+.diliFiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.diliFiles a{font-size:14px;border:1px solid var(--line);background:white;border-radius:8px;padding:8px 12px;color:var(--navy);font-weight:600}
+.diliFiles a:first-child,.diliFiles a:hover{background:var(--navy);color:white}
+@media(max-width:820px){#dili-code{grid-template-columns:1fr}}

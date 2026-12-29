@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QADME-Tox | Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery</title>
 <meta name="description" content="Explore the four-stage QADME-Tox workflow, an interactive quantum kernel, and published comparisons of molecular property classifiers in JCIM.">
-<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm7"><script defer src="assets/qadme/metrics.js?v=qsvm7"></script><script defer src="assets/qadme/page.js?v=qsvm7"></script><script defer src="assets/qadme/molecules.js"></script>
+<link rel="stylesheet" href="assets/qadme/style.css?v=dili2"><script defer src="assets/qadme/metrics.js?v=qsvm7"></script><script defer src="assets/qadme/page.js?v=qsvm7"></script><script defer src="assets/qadme/molecules.js"></script>
 <script defer src="assets/qadme/inference.js?v=qsvm7"></script><script defer src="assets/qadme/models.js?v=qsvm7"></script><script defer src="assets/qadme/archive.js?v=qsvm7"></script><script defer src="assets/qadme/lab.js?v=qsvm7"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 13L18 6l12 7v14l-12 6L6 26zM6 26l24-13M18 6v27" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="30" cy="13" r="5" fill="#0097b4"/><circle cx="30" cy="27" r="4"/><circle cx="18" cy="33" r="4"/><circle cx="6" cy="26" r="5" fill="#0097b4"/></svg>QADME-Tox</a>
@@ -20,7 +20,8 @@
 <div class="school">Purdue University &nbsp; · &nbsp; <sup>1</sup>Electrical and Computer Engineering &nbsp; <sup>2</sup>Chemistry</div>
 <div class="actions">
 <a href="https://doi.org/10.1021/acs.jcim.3c01079"><svg><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h5"/></svg>Paper ↗</a>
-<a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo"><svg><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21"/></svg>Code ↗</a>
+<a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo"><svg><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21"/></svg>GitHub ↗</a>
+<a href="#dili-code">DILI code ↓</a>
 <a href="#datasets"><svg aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Datasets</a>
 <a href="#cover"><svg><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 19 5-5 3 3 5-6 5 6"/></svg>Cover art</a>
 <a href="#citation"><svg><path d="M8 3q-4 0-4 4v2q0 3-3 3 3 0 3 3v2q0 4 4 4M16 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4"/></svg>BibTeX</a></div></div>
@@ -82,6 +83,15 @@
 <p>Accuracy counts how many predictions matched the dataset labels. Select a dataset to inspect the new two-qubit demo models. The archive and published results have their own selectors.</p>
 <div id="demoTabs" class="picker" role="group" aria-label="Demo results dataset"></div>
 <div id="splitResults"></div>
+<article id="dili-code" aria-labelledby="dili-title">
+<div><small>Code walkthrough &nbsp; / &nbsp; 16-qubit statevector</small>
+<h2 id="dili-title">Inside the DILI quantum kernel</h2>
+<p>Follow one molecule from its SMILES string to a prediction of drug-induced liver injury. The model classified <strong>71 of 95</strong> test records correctly.</p>
+<p>Each pixel compares two molecules. The upper panel shows the similarities used for training. The lower panel compares the test molecules with the same 332 training records.</p>
+<p class="fine">This notebook runs a separate 16-qubit model. It also evaluates the supplied feature matrix in four new folds.</p>
+<div class="diliFiles"><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/blob/demo/qadme-qsvm/demo/assets/qadme/code/DILI-QSVM/DILI-QSVM.ipynb">View notebook ↗</a><a href="assets/qadme/code/DILI-QSVM/DILI-QSVM.pdf">Read PDF</a><a download href="assets/qadme/code/DILI-QSVM/DILI-QSVM.ipynb">Download .ipynb ↓</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo/assets/qadme/code/DILI-QSVM">GitHub files ↗</a></div></div>
+<a href="assets/qadme/code/DILI-QSVM/kernel.png"><img loading="lazy" src="assets/qadme/code/DILI-QSVM/kernel.png" alt="DILI kernel heatmaps showing 332 training rows and 95 test rows against 332 training columns"><span>Open full matrix ↗</span></a>
+</article>
 <div id="simulatorArchive"><small>Archived experiments &nbsp; / &nbsp; Simulator CSVs and published Table 2</small>
 <h2>How did accuracy vary by simulator?</h2>
 <p>Each column gives the number of PCA features used to represent a molecule. Select a cell to see its source. Values marked <b>Table 2</b> come from the paper. The other scores come from local simulator files.</p>
@@ -123,7 +133,7 @@
   pages = {6476--6486},
   doi = {10.1021/acs.jcim.3c01079}
 }</pre>
-<div class="refs"><a href="https://doi.org/10.1021/acs.jcim.3c01079">Published paper ↗</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo">Code repository ↗</a><a href="#citation">Citation ↑</a></div>
+<div class="refs"><a href="https://doi.org/10.1021/acs.jcim.3c01079">Published paper ↗</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/demo/qadme-qsvm/demo">Code repository ↗</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/blob/demo/qadme-qsvm/demo/assets/qadme/code/DILI-QSVM/DILI-QSVM.ipynb">DILI notebook ↗</a><a href="assets/qadme/code/DILI-QSVM/DILI-QSVM.pdf">Code PDF</a><a href="#citation">Citation ↑</a></div>
 <p class="fine">Figures 1–8 and Tables 1–2 from Bhatia, Saggi &amp; Kais, J. Chem. Inf. Model. (2023). © 2023 American Chemical Society.</p></section>
 </main>
 <footer><div class="wrap row"><a href="https://github.com/Mandeepsaggi90">← Mandeep Kaur Saggi</a><a href="#top">Back to top ↑</a></div></footer>
