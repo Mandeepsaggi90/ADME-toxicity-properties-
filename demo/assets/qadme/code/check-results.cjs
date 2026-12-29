@@ -15,7 +15,7 @@ function run(key){
 }
 const page=read('page')
 const [runs,table]=eval(['metrics','models','archive','inference'].map(read).join('\n;\n')+
- '\n;'+page.slice(page.indexOf('function paperMean'),page.indexOf('const modal='))+
+ '\n;'+page.slice(page.indexOf('const hwPanels='),page.indexOf('const modal='))+
  '\n;'+read('lab')+'\n;[savedRuns,table2]')
 assert.equal($('#archiveTask').value,'HIA')
 assert.ok($('#measurements').innerHTML.includes('0.7938'))
@@ -49,3 +49,12 @@ $('#endpoints').children[1].click()
 assert.ok($('#measurements').innerHTML.includes('71.28%'))
 assert.equal(curves,160)
 console.log(cells,'cells and',curves,'ROC traces checked. All four published endpoints retained.')
+
+for (const [i,task] of ['HIA','CARC','DILI','CYP2D6'].entries()){
+ $('#hardwareTasks').children[i].click()
+ const html=$('#hwChart').innerHTML
+ assert.ok(html.includes(task+' · 8 features')&&html.includes(task+' · 16 features'))
+ assert.equal((html.match(/<image href="assets\/qadme\/figure7.png"/g)||[]).length,2)
+ assert.equal((html.match(/<rect /g)||[]).length,2)
+}
+console.log('All eight hardware panels use the original Figure 7.')

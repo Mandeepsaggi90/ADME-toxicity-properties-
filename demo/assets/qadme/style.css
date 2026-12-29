@@ -240,11 +240,26 @@ figure button{padding:20px 6px 7px}figcaption,summary{padding:12px;font-size:14p
 .sourceLink{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #archive .paperTag{display:block;font-size:12px;font-weight:700}
 .fromPaper{border:1px solid #c5c3ef;background:#f5f4ff}
-.dataNotes{padding:0 20px;margin:18px 0}
-.dataNotes summary{padding:16px 0}
-.dataNotes p{font-size:15px;margin-bottom:14px}
-.metricNote{padding:14px;background:#fff6e6;border-radius:8px;margin-top:16px}
 #archiveTask{margin-bottom:4px}
 #archive td{vertical-align:middle}
 #archive button:has(.paperTag){padding:6px 10px}
 @media(min-width:651px) and (max-width:980px){.bars{grid-template-columns:repeat(2,1fr)}}
+
+#labResults{padding-bottom:14px;border-bottom:0}
+#results{padding-top:12px}
+#hardware{margin:36px 0 28px;padding:26px;background:linear-gradient(125deg,#eef5ff,#e7f9f8);border-radius:18px}
+.hwIntro,.hwKey{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.hwIntro{justify-content:space-between;margin-bottom:12px}
+.hwIntro h2{margin:6px 0 0}
+.hwChart{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hwChart button{background:white;border-radius:12px;padding:14px 8px 5px;cursor:zoom-in;min-width:0}
+.hwChart svg{display:block;width:100%;overflow:hidden;animation:labIn .4s ease-out}
+.hwKey{justify-content:center;font-size:14px;margin-top:16px;gap:8px 16px}
+.hwKey span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;background:#95d9e8}
+.hwKey span:first-child{font-weight:700}
+.hwKey span:nth-child(2):before{background:#161e3b}
+.hwKey span:nth-child(3):before{background:#5d71a4}
+.hwKey span:nth-child(4):before{background:#639dc3}
+.hwKey span:nth-child(5):before{background:linear-gradient(90deg,#a41d24,#f6c0d3)}
+@media(min-width:981px) and (max-width:1150px){#links{gap:16px}}
+@media(max-width:760px){#hardware{padding:16px}.hwChart{grid-template-columns:1fr}.hwKey{justify-content:flex-start}}

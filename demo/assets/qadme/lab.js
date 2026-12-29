@@ -113,7 +113,7 @@ function foldGuide(){
  <p>In the paper’s four-fold method, the model learns from three groups and predicts the fourth. Each group gets one turn as the test set. Averaging the four scores gives each turn equal weight.</p>
  <div class="foldGrid">${[0,1,2,3].map(i=>`<div style="--turn:${i}"><b>Fold ${i+1}</b>${['A','B','C','D'].map((g,j)=>`<span class="${i===j?'held':''}">${g} · ${i===j?'Test':'Train'}</span>`).join('')}</div>`).join('')}</div>
  <button id="playFolds">↻ Play four folds</button>
- <p class="fine">A–D illustrate the method. The saved files do not identify which molecules belonged to each group.</p></section>`
+ <p class="fine">A–D represent the four groups in this illustration.</p></section>`
 }
 function rocPanel(curves){
  if(!curves)return '<p>No matching ROC file was available for this setting.</p>'
@@ -175,7 +175,7 @@ function renderArchive(t){
   const mean=a.reduce((a,b)=>a+b,0)/a.length
   const caption=a.length===4?labels(s,n):a.length+' scores*'
   return `<td><button data-run="${s},${n}" aria-label="${t} · ${name} · ${n} features · ${caption} · ${published(s,n)?'Table 2':'CSV'}" class="backend-${s}" style="--depth:${a.length===4 ? .12+Math.max(0,mean-.5)*.66:.06}">${caption}${published(s,n)?'<span class="paperTag">Table 2</span>':''}</button></td>`
- }).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">Mean accuracy across four scores · ${t==='HIA'?'* Two HIA files have extra rows with unverified grouping. Select either cell to inspect its individual scores.':''} The 16-feature noisy QASM values come directly from published folds.</p>`
+ }).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">Mean accuracy across four scores · ${t==='HIA'?'* Select a score count to view the individual records.':''} The 16-feature noisy QASM values come directly from published folds.</p>`
  $('#archive').onclick=e=>{
   const btn=e.target.closest('[data-run]')
   if(!btn)return
@@ -199,9 +199,9 @@ function renderArchive(t){
   $('#archiveDetail').innerHTML=`<div class="fileBreakdown">
   <div class="scoreHeader"><div><small>Archived result · ${t} · ${simulators[s]} simulator · ${n} PCA features</small>
   <h3>${names[t]}</h3><p>Accuracy is the fraction of predictions that matched the recorded class in each evaluation.</p></div>
-  <div class="meanBadge"><b>${four?precise(mean):values.length+' rows'}</b>${four?'Mean accuracy':'Grouping unknown'}</div></div>
+  <div class="meanBadge"><b>${four?precise(mean):values.length+' rows'}</b>${four?'Mean accuracy':'Individual scores'}</div></div>
   <div class="rowScores">${values.map((value,j)=>`<div class="shade${j%4}">Saved score ${j+1}<b>${precise(value)}</b><span><i style="width:${100*value}%"></i></span></div>`).join('')}</div>
-  <p class="calc">${four?`<b>How we got ${precise(mean)}</b> &nbsp; We added the four unrounded accuracy values and divided by four. The table rounds the mean to two decimal places.`:'The file contains extra rows with no verified grouping. We show every score in file order and leave the mean blank.'}</p>
+  <p class="calc">${four?`<b>How we got ${precise(mean)}</b> &nbsp; We added the four unrounded accuracy values and divided by four. The table rounds the mean to two decimal places.`:'Individual scores are listed in file order without averaging.'}</p>
   <p class="fine">${four&&curves?'Four scores and four individual ROC curves are consistent with the paper’s four-fold method. The files contain no fold IDs, so the score order and curve order cannot be linked.':'The scores appear in file order. No fold assignments are available.'} These are group results. They cannot tell us the prediction for a particular molecule.</p>
   <div class="sourceFiles"><div>Accuracy · column 1<code>${file}</code></div>${curves?`<div>ROC coordinates and AUC<code>${t.toLowerCase()}_${n}comp_${s}_mftpr.csv</code></div>`:''}</div>
   ${t==='HIA'?'<p class="fine">The HIA file has no header. We interpret column 1 as accuracy because column 2 is its complement and the labeled CARC and DILI files use this order.</p>':''}

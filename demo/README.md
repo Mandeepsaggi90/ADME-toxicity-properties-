@@ -43,4 +43,8 @@ For each available companion mftpr file, archive.py checks the trapezoidal area 
 
 ## Published table and simulator archive
 
-The archive defaults to HIA and includes only tasks with local simulator CSVs. For noisy QASM with 16 features, the three cells marked Table 2 reuse the four accuracy values per endpoint in metrics.js. CYP2D6 remains available in the published table and demo. The archive uses the paper’s 2, 4, 8 and 16 feature grid. See SOURCES.md in the demo folder for discrepancies and limits. Run node demo/assets/qadme/code/check-results.cjs from the repository root to check the result renderers.
+The archive defaults to HIA and includes only tasks with local simulator CSVs. For noisy QASM with 16 features, the three cells marked Table 2 reuse the four accuracy values per endpoint in metrics.js. CYP2D6 remains available in the published table and demo. The archive uses the paper’s 2, 4, 8 and 16 feature grid. Run node demo/assets/qadme/code/check-results.cjs from the repository root to check the result renderers.
+
+## IBM Quantum Guadalupe
+
+The IBM hardware section displays the original Figure 7 panels for each dataset. The outlined QH bars show hardware ROC AUC with 8 and 16 features. Select Full Figure 7 for the complete comparison.

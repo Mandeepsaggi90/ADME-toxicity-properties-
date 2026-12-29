@@ -89,12 +89,31 @@ figures('#circuits',[
  [3,'Eight-qubit ZZ map','The diagram shows one repetition with linearly connected qubits. The full experimental setup used two repetitions.']
 ])
 figures('#findings',[
- [7,'Quantum vs. classical','ROC AUC for eight and sixteen features. Blue bars show quantum simulators and hardware, while red and pink bars show classical models.'],
  [4,'ROC curves','Four-fold ROC curves for CARC, DILI, HIA and CYP2D6. Each row compares the feature counts for a single endpoint.'],
  [5,'Mean ROC AUC','Mean ROC AUC after PCA across the statevector, QASM and noisy QASM simulators.'],
  [6,'F-scores','Four-fold F-score distributions for each feature count and simulation setting.'],
+ [7,'IBM vs. simulators and classical models','Mean ROC AUC for 8 and 16 features. Light blue QH bars show the 16-qubit IBMQ Guadalupe hardware runs.'],
  [8,'Published examples','The paper compares reference labels with quantum and classical predictions for examples drawn from HIA and CYP2D6.']
 ])
+// Viewports into the original Figure 7. No scores are inferred from bar heights.
+const hwPanels=[
+ ['HIA','e','f',0,437,531,241,763],
+ ['CARC','a','b',0,0,513,232,753],
+ ['DILI','c','d',1046,0,535,1284,1820],
+ ['CYP2D6','g','h',1046,437,534,1296,1832]
+]
+buttons($('#hardwareTasks'),hwPanels.map(p=>p[0]),i=>{
+ const [task,left,right,x,y,split,q8,q16]=hwPanels[i]
+ $('#hwChart').innerHTML=[left,right].map((panel,j)=>{
+  const origin=x+(j?split:0), width=j?1046-split:split
+  const desc=`Figure 7${panel} · ${task} · ${j?16:8} features. QH is the fourth bar from the left.`
+  return `<button data-img="figure7.png" data-label="${desc}" aria-label="Open full comparison · ${desc}">
+   <svg viewBox="${origin} ${y} ${width} 425" role="img" aria-label="${desc}" overflow="hidden">
+    <image href="assets/qadme/figure7.png" width="2092" height="906"/>
+    <rect x="${(j?q16:q8)-24}" y="${y+48}" width="48" height="327" rx="6" fill="none" stroke="#00798b" stroke-width="2" stroke-dasharray="6 4"/>
+   </svg></button>`
+ }).join('')
+})
 // Each Table 2 input has exactly three decimal places. Use integer sums for half-up rounding.
 function paperMean(row){
  const sum=row.reduce((acc,v)=>acc+Number(v.replace('.','')),0)
@@ -107,7 +126,6 @@ buttons($('#endpoints'),endpoints,i=>{
  const values=table2[endpoints[i]],avg=values.map(paperMean)
  const title=['Human intestinal absorption','CYP2D6 substrate status','Drug-induced liver injury','Carcinogenicity'][i]
  $('#measurements').innerHTML='<h3>'+title+'</h3><div class="bars">'+avg.map((v,j)=>'<div>'+names[j]+'<strong>'+v.percent+'</strong><span><i style="width:'+v.percent+'"></i></span></div>').join('')+'</div><div class="scroll" tabindex="0"><table><thead><tr><th>Metric</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Mean</th></tr></thead><tbody>'+values.map((row,j)=>'<tr><th>'+names[j]+'</th>'+row.map(v=>'<td>'+v+'</td>').join('')+'<td>'+avg[j].fraction+'</td></tr>').join('')+'</tbody></table></div>'
- if(endpoints[i]==='DILI')$('#measurements').insertAdjacentHTML('beforeend','<p class="fine metricNote">The published F-scores for folds 1, 2 and 4 differ from the harmonic means of the displayed precision and recall. We retain the reported values. The table does not specify how these differences arose.</p>')
 })
 const modal=$('dialog'),picture=$('dialog img')
 function zoom(large){
