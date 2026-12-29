@@ -34,3 +34,9 @@ These are newly trained educational models. Their held-out results use different
 archive.js holds accuracy rows from the supplied Chemistry simulator outputs for HIA, DILI and CARC. To rebuild this optional file, pass the local Chemistry folder to archive.py. No raw simulator files are required to view the demo. The two HIA files with seven and eight rows are shown individually. No missing folds or CYP2D6 runs were imputed. metrics.js holds the paper's Table 2 independently.
 
 Paper figures and cover retain their original attribution and rights. Molecular depictions in images are rendered with RDKit from the source records.
+
+## Reading the simulator archive
+
+The four displayed scores follow the source file order. Accuracy means use unrounded values with equal weight. The animation illustrates the four-fold protocol. The original CSVs do not identify the folds, so no individual curve is paired with an accuracy row. HIA accuracy is inferred from column order and complementary errors. Files with extra rows have no summary mean.
+
+For each available companion mftpr file, archive.py checks the trapezoidal area of all four ROC traces and the saved mean trace against mauc before exporting coordinates to archive.js. The mean-curve AUC is distinct from classification accuracy.

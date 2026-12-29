@@ -106,6 +106,48 @@ function matrix(d,label){
  const [[tn,fp],[fn,tp]]=d.cm
  return `<div><h3>${label} · ${d.count} records</h3><div class="fine">${accuracy(d)}</div><table><thead><tr><th>Label</th><th>Predict 0</th><th>Predict 1</th></tr></thead><tbody>${d.cm.map((line,j)=>`<tr><th>Actual ${j}</th>${line.map((n,k)=>`<td style="background:rgba(${j===k?'38,189,166':'249,137,92'},${.09+.47*n/(line[0]+line[1])})">${n} <small>${pct(n/(line[0]+line[1]))}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 }
+const precise=n=>(100*n).toFixed(2)+'%'
+function foldGuide(){
+ return `<section class="foldGuide"><small>Illustration · Four-fold cross-validation</small>
+ <h3>Why would there be four scores?</h3>
+ <p>In the paper’s four-fold method, the model learns from three groups and predicts the fourth. Each group gets one turn as the test set. Averaging the four scores gives each turn equal weight.</p>
+ <div class="foldGrid">${[0,1,2,3].map(i=>`<div style="--turn:${i}"><b>Fold ${i+1}</b>${['A','B','C','D'].map((g,j)=>`<span class="${i===j?'held':''}">${g} · ${i===j?'Test':'Train'}</span>`).join('')}</div>`).join('')}</div>
+ <button id="playFolds">↻ Play four folds</button>
+ <p class="fine">A–D illustrate the method. The saved files do not identify which molecules belonged to each group.</p></section>`
+}
+function rocPanel(curves){
+ if(!curves)return '<p>No matching ROC file was available for this setting.</p>'
+ const ticks=[0,.25,.5,.75,1]
+ return `<section class="rocPanel"><small>Saved ROC curves</small><h3>How well were the classes separated?</h3>
+ <p>Each curve traces the trade-off between true and false positives as the decision threshold changes. AUC measures the area under that curve. Accuracy counts correct labels at one threshold.</p>
+ <svg viewBox="0 0 390 250" role="img" aria-label="Four saved ROC curves and their mean, with a diagonal chance line">
+ ${ticks.map(v=>`<path d="M54 ${210-194*v}h316 M${54+316*v} 16v194" stroke="#dce6f2"/><text x="44" y="${214-194*v}" text-anchor="end">${v}</text><text x="${54+316*v}" y="227" text-anchor="middle">${v}</text>`).join('')}
+ <path d="M54 210L370 16" stroke="#94a5bd" stroke-dasharray="5 4"/>
+ <text x="212" y="246" text-anchor="middle">False positive rate</text><text transform="translate(11 113) rotate(-90)" text-anchor="middle">True positive rate</text>
+ ${curves.map((c,i)=>`<polyline data-line="${i}" class="ink${i}" fill="none" points="${c.points.map(([x,y])=>[54+316*x,210-194*y].join(',')).join(' ')}" stroke="currentColor" stroke-width="${i===4?3:1.7}" stroke-linejoin="round"/>`).join('')}</svg>
+ <div class="rocKeys">${curves.map((c,i)=>`<button class="ink${i}" data-roc="${i}" aria-pressed="false"><i></i>${i===4?'Mean curve':'Curve '+(i+1)} <b>${c.auc.toFixed(4)}</b></button>`).join('')}</div>
+ <p class="fine">Select a curve to highlight it. Select it again to show all five. The dashed diagonal represents chance.</p></section>`
+}
+function bindCharts(){
+ const play=$('#playFolds')
+ if(play){
+  play.onclick=()=>{
+   const grid=$('.foldGrid')
+   grid.classList.remove('playing')
+   void grid.offsetWidth
+   grid.classList.add('playing')
+  }
+  if(!reduce)play.click()
+ }
+ const keys=[...document.querySelectorAll('[data-roc]')]
+ keys.forEach(btn=>btn.onclick=()=>{
+  const selected=btn.getAttribute('aria-pressed')==='true'?null:btn.dataset.roc
+  keys.forEach(b=>b.setAttribute('aria-pressed',b.dataset.roc===selected))
+  document.querySelectorAll('[data-line]').forEach(line=>{
+   line.style.opacity=selected===null||line.dataset.line===selected?1:.12
+  })
+ })
+}
 buttons($('#demoTabs'),keys,i=>{
  const t=keys[i],m=qModels[t], saved=savedRuns[t]
  $('#archiveTask').value=t
@@ -127,20 +169,26 @@ buttons($('#demoTabs'),keys,i=>{
   const a=saved[s]?.[n]
   if(!a)return '<td>—</td>'
   const mean=a.reduce((a,b)=>a+b,0)/a.length
-  return `<td><button data-run="${s},${n}" style="background:rgba(0,170,176,${a.length===4?mean*.52:.05})">${a.length===4?pct(mean):a.length+' rows*'}</button></td>`
+  return `<td><button data-run="${s},${n}" class="backend-${s}" style="--depth:${a.length===4 ? .12+Math.max(0,mean-.5)*.66:.06}">${a.length===4?pct(mean):a.length+' rows*'}</button></td>`
  }).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">— No file available. * Extra rows have no verified grouping, so no mean is shown. The archive includes runs outside the paper’s feature grid. Headerless files use the first column as accuracy.</p>`:'<p>No CYP2D6 simulator CSVs were supplied. See Table 2 below for the published noisy QASM results.</p>'
  $('#archive').onclick=e=>{
   if(!e.target.dataset.run)return
   const [s,n]=e.target.dataset.run.split(',')
   const values=saved[s][n],mean=values.reduce((a,b)=>a+b,0)/values.length
   $('#archive').querySelectorAll('[data-run]').forEach(btn=>btn.setAttribute('aria-pressed',btn===e.target))
+  const curves=savedROC[`${t}-${s}-${n}`],four=values.length===4
+  const file=t.toLowerCase()+'_'+s+'_'+n+'comp_results.csv'
   $('#archiveDetail').innerHTML=`<div class="fileBreakdown">
-  <small>${t} · ${simulators[s]} simulator · ${n} PCA features</small>
-  <h3>${values.length===4?pct(mean)+' mean accuracy':values.length+' saved rows · No verified grouping'}</h3>
-  <p>Each row measures the share of correct ${names[t].toLowerCase()} classifications in that evaluation. ${values.length===4?'We add the four original scores and divide by four, then round the result.':'These rows may span multiple runs. We show them in file order without averaging.'}</p>
-  <div class="rowScores">${values.map((value,j)=>`<div>CSV row ${j+1}<b>${pct(value)}</b><span><i style="width:${100*value}%"></i></span></div>`).join('')}</div>
-  <code>${t.toLowerCase()}_${s}_${n}comp_results.csv</code>
-  <p class="fine">Source column 1 · ${t==='HIA'?'The HIA file has no header. We interpret column 1 as accuracy because column 2 is its complement and other result files label these columns Acc and Cerror. ':''}The CSV does not identify fold numbers, group sizes or individual molecules. These rows cannot be matched to the live prediction above.</p></div>`
+  <div class="scoreHeader"><div><small>Archived result · ${t} · ${simulators[s]} simulator · ${n} PCA features</small>
+  <h3>${names[t]}</h3><p>Accuracy is the fraction of predictions that matched the recorded class in each evaluation.</p></div>
+  <div class="meanBadge"><b>${four?precise(mean):values.length+' rows'}</b>${four?'Mean accuracy':'Grouping unknown'}</div></div>
+  <div class="rowScores">${values.map((value,j)=>`<div class="shade${j%4}">Saved score ${j+1}<b>${precise(value)}</b><span><i style="width:${100*value}%"></i></span></div>`).join('')}</div>
+  <p class="calc">${four?`<b>How we got ${pct(mean)}</b> &nbsp; We added the four unrounded accuracy values and divided by four. The table rounds the mean to one decimal place.`:'The file contains extra rows with no verified grouping. We show every score in file order and leave the mean blank.'}</p>
+  <p class="fine">${four&&curves?'Four scores and four individual ROC curves are consistent with the paper’s four-fold method. The files contain no fold IDs, so the score order and curve order cannot be linked.':'The scores appear in file order. No fold assignments are available.'} These are group results. They cannot tell us the prediction for a particular molecule.</p>
+  <div class="sourceFiles"><div>Accuracy · column 1<code>${file}</code></div>${curves?`<div>ROC coordinates and AUC<code>${t.toLowerCase()}_${n}comp_${s}_mftpr.csv</code></div>`:''}</div>
+  ${t==='HIA'?'<p class="fine">The HIA file has no header. We interpret column 1 as accuracy because column 2 is its complement and the labeled CARC and DILI files use this order.</p>':''}
+  <div class="chartPair">${foldGuide()}${rocPanel(curves)}</div></div>`
+  bindCharts()
  }
  $('#archive').querySelector('[data-run="sv,2"]')?.click()
  $('#endpoints').children[endpoints.indexOf(t)].click()

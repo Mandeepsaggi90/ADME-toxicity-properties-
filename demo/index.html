@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QADME-Tox | Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery</title>
 <meta name="description" content="Explore the four-stage QADME-Tox workflow, an interactive quantum kernel, and published comparisons of molecular property classifiers in JCIM.">
-<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm3"><script defer src="assets/qadme/metrics.js"></script><script defer src="assets/qadme/page.js?v=qsvm3"></script><script defer src="assets/qadme/molecules.js"></script>
-<script defer src="assets/qadme/inference.js?v=qsvm3"></script><script defer src="assets/qadme/models.js?v=qsvm3"></script><script defer src="assets/qadme/archive.js?v=qsvm3"></script><script defer src="assets/qadme/lab.js?v=qsvm3"></script></head>
+<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm4"><script defer src="assets/qadme/metrics.js"></script><script defer src="assets/qadme/page.js?v=qsvm4"></script><script defer src="assets/qadme/molecules.js"></script>
+<script defer src="assets/qadme/inference.js?v=qsvm4"></script><script defer src="assets/qadme/models.js?v=qsvm4"></script><script defer src="assets/qadme/archive.js?v=qsvm4"></script><script defer src="assets/qadme/lab.js?v=qsvm4"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 13L18 6l12 7v14l-12 6L6 26zM6 26l24-13M18 6v27" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="30" cy="13" r="5" fill="#0097b4"/><circle cx="30" cy="27" r="4"/><circle cx="18" cy="33" r="4"/><circle cx="6" cy="26" r="5" fill="#0097b4"/></svg>QADME-Tox</a>
 <div id="links"><a href="#framework">Framework</a><a href="#methods">Methods</a><a href="#kernel">QSVM demo</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
@@ -80,7 +80,7 @@
 <div id="splitResults"></div>
 <div id="simulatorArchive"><small>Archived experiments &nbsp; / &nbsp; Saved CSV results</small>
 <h2>How did accuracy vary by simulator?</h2>
-<p>Each column gives the number of PCA features used to represent a molecule. Select a percentage to see how the saved accuracy scores were averaged. These experiments used their own evaluation data. The archive cannot identify which molecules were classified correctly.</p>
+<p>Each column gives the number of PCA features used to represent a molecule. Select a cell to inspect the saved scores and ROC curves. These historical evaluations are separate from the interactive demo above.</p>
 <div class="simGuide"><div><b>Statevector</b>Calculates ideal quantum probabilities directly.</div><div><b>QASM</b>Estimates probabilities by repeating simulated measurements.</div><div><b>Noisy QASM</b>Includes simulated device errors in those measurements.</div></div>
 <label>Archived dataset <select id="archiveTask"><option>HIA</option><option>CARC</option><option>DILI</option><option>CYP2D6</option></select></label><div id="archive"></div><div id="archiveDetail" aria-live="polite"></div>
 </div>
