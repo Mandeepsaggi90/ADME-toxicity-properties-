@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QADME-Tox | Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery</title>
+<meta name="description" content="Explore the four-stage QADME-Tox workflow, an interactive quantum kernel, and published comparisons of molecular property classifiers in JCIM.">
+<link rel="stylesheet" href="assets/qadme/style.css?v=dili2"><script defer src="assets/qadme/metrics.js?v=qsvm7"></script><script defer src="assets/qadme/page.js?v=qsvm7"></script><script defer src="assets/qadme/molecules.js"></script>
+<script defer src="assets/qadme/inference.js?v=qsvm7"></script><script defer src="assets/qadme/models.js?v=qsvm7"></script><script defer src="assets/qadme/archive.js?v=qsvm7"></script><script defer src="assets/qadme/lab.js?v=qsvm7"></script></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 13L18 6l12 7v14l-12 6L6 26zM6 26l24-13M18 6v27" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="30" cy="13" r="5" fill="#0097b4"/><circle cx="30" cy="27" r="4"/><circle cx="18" cy="33" r="4"/><circle cx="6" cy="26" r="5" fill="#0097b4"/></svg>QADME-Tox</a>
+<div id="links"><a href="#framework">Framework</a><a href="#methods">Methods</a><a href="#kernel">QSVM demo</a><a href="#results">Results</a><a href="#hardware">IBM hardware</a><a href="#citation">Citation</a></div>
+<a class="return" href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-">← Repository</a><button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="links">☰</button></nav><div id="progress"></div></header>
+<main id="top">
+<section class="hero">
+<canvas id="chem" aria-hidden="true"></canvas>
+<div class="intro">
+<a class="venue" href="https://doi.org/10.1021/acs.jcim.3c01079">Journal of Chemical Information and Modeling <b>·</b> 2023</a>
+<h1>QADME<span>-Tox</span></h1>
+<h2>Quantum Machine Learning Predicting<br> ADME-Tox Properties in Drug Discovery</h2>
+<div class="authors"><span>Amandeep Singh Bhatia<sup>1</sup></span><a href="https://github.com/Mandeepsaggi90">Mandeep Kaur Saggi<sup>2</sup></a><span>Sabre Kais<sup>2</sup></span></div>
+<div class="school">Purdue University &nbsp; · &nbsp; <sup>1</sup>Electrical and Computer Engineering &nbsp; <sup>2</sup>Chemistry</div>
+<div class="actions">
+<a href="https://doi.org/10.1021/acs.jcim.3c01079"><svg><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h5"/></svg>Paper ↗</a>
+<a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/main"><svg><path d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21"/></svg>GitHub ↗</a>
+<a href="#dili-code">DILI code ↓</a>
+<a href="#datasets"><svg aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Datasets</a>
+<a href="#cover"><svg><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 19 5-5 3 3 5-6 5 6"/></svg>Cover art</a>
+<a href="#citation"><svg><path d="M8 3q-4 0-4 4v2q0 3-3 3 3 0 3 3v2q0 4 4 4M16 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4"/></svg>BibTeX</a></div></div>
+<button id="motion" class="icon" aria-label="Pause molecular illustration">Ⅱ</button>
+</section>
+<section class="wrap" id="framework">
+<div class="row"><div class="eyebrow"><i></i> Figure 1 &nbsp; / &nbsp; Animated framework</div>
+<div class="controls"><button id="pause" class="icon" aria-label="Pause workflow">Ⅱ</button><button id="restart" class="icon" aria-label="Replay workflow">↻</button><button class="open" data-img="figure1.png" data-label="Figure 1 · QADME-Tox framework">Full figure ⤢</button></div></div>
+<div id="workflow" aria-label="The complete four-stage workflow from Figure 1"></div>
+<div class="timeline"></div>
+<div class="annotation"><div><small id="phase"></small><h3 id="phaseTitle"></h3></div><p id="explain"></p></div>
+</section>
+<section class="soft" id="methods"><div class="wrap">
+<div class="split reveal"><div><small>01 &nbsp; / &nbsp; The research question</small><h2>How much molecular information can a small circuit retain?</h2></div>
+<div><p>Absorption, distribution, metabolism, excretion and toxicity shape how a drug behaves in the body. We investigated four specific prediction tasks across absorption, metabolism and toxicity.</p>
+<p>Standard molecular fingerprints contain thousands of bits. We asked how well a quantum support vector classifier (QSVC) could separate the classes after compressing those fingerprints to as few as two features.</p></div></div>
+<div id="datasets"><small>Dataset access</small>
+<h3><a class="sourceLink" href="https://tdcommons.ai/" target="_blank" rel="noopener">Therapeutics Data Commons (TDC) ↗</a></h3>
+<p>Choose a dataset below for TDC’s download instructions, Python examples and citations. For the exact training and test files used in this demo, <a class="sourceLink" href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/5b0521fd153b9ba9890d25a9336cf705e60f7168/datasets" target="_blank" rel="noopener">browse the CSV files on GitHub ↗</a>.</p></div>
+<div class="tasks reveal">
+<div><b>HIA</b>Human intestinal absorption<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/adme/#hia-human-intestinal-absorption-hou-et-al" target="_blank" rel="noopener" aria-label="HIA download instructions on TDC">Get data ↗</a></div><div><b>CYP2D6</b>Enzyme substrate status<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/adme/#cyp2d6-substrate-carbon-mangels-et-al" target="_blank" rel="noopener" aria-label="CYP2D6 download instructions on TDC">Get data ↗</a></div><div><b>DILI</b>Drug-induced liver injury<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/tox/#dili-drug-induced-liver-injury" target="_blank" rel="noopener" aria-label="DILI download instructions on TDC">Get data ↗</a></div><div><b>CARC</b>Carcinogenicity<a class="tdcLink" href="https://tdcommons.ai/single_pred_tasks/tox/#carcinogens" target="_blank" rel="noopener" aria-label="CARC download instructions on TDC">Get data ↗</a></div></div>
+<div class="heading reveal"><small>02 &nbsp; / &nbsp; Methodology</small><h2>From molecular structure to a kernel</h2></div>
+<ol class="steps reveal">
+<li><h3>Encode structure</h3><p>RDKit converts SMILES strings into 2,048-bit fingerprints using molecular paths of up to seven bonds.</p></li>
+<li><h3>Reduce dimensions</h3><p>Principal component analysis (PCA) compresses the fingerprints to 2, 4, 8 or 16 features. Normalized features supply the circuit angles.</p></li>
+<li><h3>Measure similarity</h3><p>A ZZ feature map encodes each vector as a quantum state. The squared overlap of two states gives one entry in the kernel matrix.</p></li>
+<li><h3>Evaluate predictions</h3><p>A support vector classifier uses the kernel. Four-fold cross-validation measures performance across inputs and simulation settings.</p></li></ol>
+<div class="figures" id="circuits"></div>
+<details><summary>Table 1 &nbsp; · &nbsp; Experimental settings</summary><div class="scroll"><table><thead><tr><th>Model</th><th>Configuration</th></tr></thead><tbody>
+<tr><th>QSVC</th><td>Linear entanglement, two repetitions, C = 1</td></tr>
+<tr><th>Simulators</th><td>Statevector (SV), QASM (QA), noisy QASM (QN) with depolarizing error probability 0.05</td></tr>
+<tr><th>Quantum hardware</th><td>16-qubit IBMQ Guadalupe</td></tr>
+<tr><th>Classical SVC</th><td>Linear kernel, C = 1</td></tr>
+<tr><th>AdaBoost</th><td>50 estimators, learning rate 0.01</td></tr>
+<tr><th>Logistic regression</th><td>L2 penalty, L-BFGS solver</td></tr></tbody></table></div></details>
+</div></section>
+<section id="kernel"><div class="wrap">
+<small>03 &nbsp; / &nbsp; Interactive QSVM study</small>
+<h2>From a molecular structure to a prediction</h2>
+<p class="lead">How does a quantum support vector machine (QSVM) classify a molecule it has never seen? Follow one test record through the model, then choose a dataset and inspect another prediction.</p>
+<p class="fine">Demo model · Ideal statevector simulation in your browser · Two qubits · Two PCA features</p>
+<a href="#prediction" id="jumpPrediction">See this molecule’s prediction ↓</a>
+<div id="labControls" hidden>
+<label>Dataset<select id="labTask"><option>HIA</option><option>CARC</option><option>DILI</option><option>CYP2D6</option></select></label>
+<label>Split<select id="labSplit"><option value="test">Test</option><option value="train">Train</option></select></label>
+<label>Example record<select id="labRow"></select></label>
+</div>
+<div class="lesson" id="prediction">
+<div id="lessonNav"><button>01 · Data</button><button>02 · Encode</button><button>03 · Kernel</button><button>04 · Train</button><button>05 · Predict</button></div>
+<div class="lessonBody"><div><small id="lessonNum"></small><div aria-live="polite"><h3 id="lessonTitle"></h3><div id="lessonText"></div></div></div>
+<div id="lessonVisual"></div></div>
+<div class="row lessonFoot"><button id="previousStep">← Back</button><button id="nextStep"></button></div>
+</div>
+<div class="row labLinks"><button id="explore">Explore other records →</button><a id="csvSource" target="_blank" rel="noopener">Source CSV ↗</a></div>
+<p class="fine">We trained one new SVM per dataset on the training split using an ideal two-qubit ZZ kernel. The demo uses class weights and the repository train/test split. The paper describes SMOTE resampling for HIA, CARC and CYP2D6 and evaluates with four-fold cross-validation. These predictions illustrate the method and cannot establish drug safety.</p>
+</div></section>
+<section class="wrap chapter" id="labResults">
+<small>Demo model &nbsp; / &nbsp; Ideal two-qubit statevector</small><h2>How often was the model correct?</h2>
+<p>Accuracy counts how many predictions matched the dataset labels. Select a dataset to inspect the new two-qubit demo models. The archive and published results have their own selectors.</p>
+<div id="demoTabs" class="picker" role="group" aria-label="Demo results dataset"></div>
+<div id="splitResults"></div>
+<article id="dili-code" aria-labelledby="dili-title">
+<div><small>Code walkthrough &nbsp; / &nbsp; 16-qubit statevector</small>
+<h2 id="dili-title">Inside the DILI quantum kernel</h2>
+<p>Follow one molecule from its SMILES string to a prediction of drug-induced liver injury. The model classified <strong>71 of 95</strong> test records correctly.</p>
+<p>Each pixel compares two molecules. The upper panel shows the similarities used for training. The lower panel compares the test molecules with the same 332 training records.</p>
+<p class="fine">This notebook runs a separate 16-qubit model. It also evaluates the supplied feature matrix in four new folds.</p>
+<div class="diliFiles"><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/blob/main/notebooks/DILI-QSVM.ipynb">View notebook ↗</a><a href="../documentation/DILI-QSVM.pdf">Read PDF</a><a download href="../notebooks/DILI-QSVM.ipynb">Download .ipynb ↓</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/main">GitHub files ↗</a></div></div>
+<a href="../figures/quantum-kernel-matrix.png"><img loading="lazy" src="../figures/quantum-kernel-matrix.png" alt="DILI kernel heatmaps showing 332 training rows and 95 test rows against 332 training columns"><span>Open full matrix ↗</span></a>
+</article>
+<div id="simulatorArchive"><small>Archived experiments &nbsp; / &nbsp; Simulator CSVs and published Table 2</small>
+<h2>How did accuracy vary by simulator?</h2>
+<p>Each column gives the number of PCA features used to represent a molecule. Select a cell to see its source. Values marked <b>Table 2</b> come from the paper. The other scores come from local simulator files.</p>
+<div class="simGuide"><div><b>Statevector</b>Calculates ideal quantum probabilities directly.</div><div><b>QASM</b>Estimates probabilities by repeating simulated measurements.</div><div><b>Noisy QASM</b>Includes simulated device errors in those measurements.</div></div>
+<label>Archived dataset <select id="archiveTask" autocomplete="off"><option selected>HIA</option><option>CARC</option><option>DILI</option></select></label><div id="archive"></div><div id="archiveDetail" aria-live="polite"></div>
+</div>
+</section>
+<section class="wrap chapter" id="results">
+<div class="heading reveal"><small>04 &nbsp; / &nbsp; Published results</small><h2>Table 2 · Noisy QASM with 16 features</h2><p>The study tested 2, 4, 8 and 16 PCA features. Table 2 gives all four metrics for each fold only for the 16-feature noisy QASM experiment. Select an endpoint below, or <a class="sourceLink" href="#findings">see Figures 4–6</a> for comparisons across feature counts and simulators.</p></div>
+<div class="resultsBox"><div id="endpoints" class="picker" role="group" aria-label="Prediction task"></div><div id="measurements" aria-live="polite"></div></div>
+<p class="fine"><a class="sourceLink" href="https://doi.org/10.1021/acs.jcim.3c01079">Bhatia, Saggi &amp; Kais (2023), Table 2, p. 6480 ↗</a> · Fold values are transcribed directly. Each mean gives equal weight to the four printed values. Percentages are rounded from the unrounded means.</p>
+<section id="hardware" aria-labelledby="hardwareTitle">
+<div class="hwIntro"><div><small>Figure 7 &nbsp; / &nbsp; Quantum hardware</small>
+<h2 id="hardwareTitle">IBM Quantum Guadalupe</h2></div>
+<button class="open" data-img="figure7.png" data-label="Figure 7 · IBMQ Guadalupe, simulators and classical models">Full Figure 7 ⤢</button></div>
+<p>We ran the quantum classifier on IBM’s 16-qubit Guadalupe processor with 8 and 16 input features. Compare the light blue <b>QH</b> bars with the three simulators and five classical models. A higher ROC AUC means better separation between the two classes.</p>
+<div class="picker" id="hardwareTasks" role="group" aria-label="Hardware experiment"></div>
+<div class="hwChart" id="hwChart" aria-live="polite"></div>
+<div class="hwKey"><span>QH · IBM hardware</span><span>SV · Statevector</span><span>QA · QASM</span><span>QN · Noisy QASM</span><span>Red and pink · Classical models</span></div>
+</section>
+<div class="figures" id="findings"></div>
+<div class="split conclusion reveal"><h2>Where did the quantum classifier help?</h2><div><p>In the simulations, the model separated the classes more reliably for CARC and HIA than for CYP2D6.</p><p>The result depended on the task and the feature budget. The classical SVC achieved better overall mean ROC AUC with the full 2,048-bit RDKit fingerprints. These experiments do not establish a general quantum advantage.</p></div></div>
+</section>
+<section id="cover"><div class="wrap issue">
+<button data-img="cover.jpeg" data-label="JCIM · Volume 63, issue 21" aria-label="Expand journal cover"><img loading="lazy" src="assets/qadme/cover.webp" alt="JCIM cover with a molecular model, quantum gates and a feature map"></button>
+<div><small>Journal cover &nbsp; / &nbsp; November 13, 2023</small><h2>On the cover of JCIM</h2>
+<p>The artwork brings together the two representations at the heart of the study. A ball-and-stick structure floats above quantum gates that encode molecular features. The paired circuit blocks illustrate how the model compares two inputs.</p>
+<p class="byline">Journal of Chemical Information and Modeling<br>Volume 63 · Issue 21 · Pages 6476–6486</p>
+<button class="open" data-img="cover.jpeg" data-label="JCIM · Volume 63, issue 21">View full cover ⤢</button></div>
+</div></section>
+<section id="citation" class="wrap chapter"><small>05 &nbsp; / &nbsp; Publication</small><div class="row"><h2>Cite this work</h2><button class="open" id="copy">Copy BibTeX</button></div>
+<pre>@article{bhatia2023qadmetox,
+  title = {Quantum Machine Learning Predicting {ADME-Tox} Properties in Drug Discovery},
+  author = {Bhatia, Amandeep Singh and Saggi, Mandeep Kaur and Kais, Sabre},
+  journal = {Journal of Chemical Information and Modeling},
+  year = {2023},
+  volume = {63},
+  number = {21},
+  pages = {6476--6486},
+  doi = {10.1021/acs.jcim.3c01079}
+}</pre>
+<div class="refs"><a href="https://doi.org/10.1021/acs.jcim.3c01079">Published paper ↗</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/tree/main">Code repository ↗</a><a href="https://github.com/Mandeepsaggi90/ADME-toxicity-properties-/blob/main/notebooks/DILI-QSVM.ipynb">DILI notebook ↗</a><a href="../documentation/DILI-QSVM.pdf">Code PDF</a><a href="#citation">Citation ↑</a></div>
+<p class="fine">Figures 1–8 and Tables 1–2 from Bhatia, Saggi &amp; Kais, J. Chem. Inf. Model. (2023). © 2023 American Chemical Society.</p></section>
+</main>
+<footer><div class="wrap row"><a href="https://github.com/Mandeepsaggi90">← Mandeep Kaur Saggi</a><a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-label="Figure viewer"><form method="dialog" class="row"><strong></strong><button type="button" id="zoom">Zoom in</button><button>Close ×</button></form><div><img alt=""></div></dialog>
+</body></html>
+
+
