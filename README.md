@@ -2,11 +2,18 @@
 
 **Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery**
 
-Amandeep Singh Bhatia · **Mandeep Kaur Saggi** · Sabre Kais
+[Amandeep Singh Bhatia](https://github.com/deepquantum88) · [Mandeep Kaur Saggi](https://github.com/Mandeepsaggi90) · Sabre Kais
 
 *Journal of Chemical Information and Modeling*, 2023, 63 (21), 6476–6486
 
 [**Read the paper**](https://doi.org/10.1021/acs.jcim.3c01079) · [**Open the Jupyter notebook**](notebooks/DILI-QSVM.ipynb) · [**Read the illustrated PDF**](documentation/DILI-QSVM.pdf) · [**Explore the demo**](demo/) · [**Browse datasets**](datasets/)
+
+## Project contributors
+
+| GitHub profile | Project files |
+| --- | --- |
+| [<img src="https://avatars.githubusercontent.com/u/73691546?s=80" width="40" alt=""> **Amandeep Singh Bhatia** · @deepquantum88](https://github.com/deepquantum88) | [Original repository](https://github.com/deepquantum88/ADME-toxicity-properties-) · [Data preparation and RDKit fingerprints](main.py) · [Datasets](datasets/) |
+| [<img src="https://avatars.githubusercontent.com/u/89090193?s=80" width="40" alt=""> **Mandeep Kaur Saggi** · @Mandeepsaggi90](https://github.com/Mandeepsaggi90) | [DILI notebook](notebooks/DILI-QSVM.ipynb) · [Illustrated guide](documentation/DILI-QSVM.pdf) · [Interactive demonstration](demo/) |
 
 ## Follow a molecule through a quantum SVM
 
