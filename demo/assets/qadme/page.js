@@ -95,12 +95,19 @@ figures('#findings',[
  [6,'F-scores','Four-fold F-score distributions for each feature count and simulation setting.'],
  [8,'Published examples','The paper compares reference labels with quantum and classical predictions for examples drawn from HIA and CYP2D6.']
 ])
+// Each Table 2 input has exactly three decimal places. Use integer sums for half-up rounding.
+function paperMean(row){
+ const sum=row.reduce((acc,v)=>acc+Number(v.replace('.','')),0)
+ const format=(factor,digits)=>(Math.round(sum*factor/4000)/10**digits).toFixed(digits)
+ return {fraction:format(10000,4),percent:format(10000,2)+'%'}
+}
 const endpoints=Object.keys(table2)
 buttons($('#endpoints'),endpoints,i=>{
  const names=['Accuracy','Precision','Recall','F-score']
- const values=table2[endpoints[i]],avg=values.map(fold=>fold.reduce((s,v)=>s+Math.round(Number(v)*1000),0)/4000)
+ const values=table2[endpoints[i]],avg=values.map(paperMean)
  const title=['Human intestinal absorption','CYP2D6 substrate status','Drug-induced liver injury','Carcinogenicity'][i]
- $('#measurements').innerHTML='<h3>'+title+'</h3><div class="bars">'+avg.map((v,j)=>'<div>'+names[j]+'<strong>'+(v*100).toFixed(1)+'%</strong><span><i style="width:'+100*v+'%"></i></span></div>').join('')+'</div><div class="scroll" tabindex="0"><table><thead><tr><th>Metric</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Mean</th></tr></thead><tbody>'+values.map((row,j)=>'<tr><th>'+names[j]+'</th>'+row.map(v=>'<td>'+v+'</td>').join('')+'<td>'+avg[j].toFixed(4)+'</td></tr>').join('')+'</tbody></table></div>'
+ $('#measurements').innerHTML='<h3>'+title+'</h3><div class="bars">'+avg.map((v,j)=>'<div>'+names[j]+'<strong>'+v.percent+'</strong><span><i style="width:'+v.percent+'"></i></span></div>').join('')+'</div><div class="scroll" tabindex="0"><table><thead><tr><th>Metric</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Mean</th></tr></thead><tbody>'+values.map((row,j)=>'<tr><th>'+names[j]+'</th>'+row.map(v=>'<td>'+v+'</td>').join('')+'<td>'+avg[j].fraction+'</td></tr>').join('')+'</tbody></table></div>'
+ if(endpoints[i]==='DILI')$('#measurements').insertAdjacentHTML('beforeend','<p class="fine metricNote">The published F-scores for folds 1, 2 and 4 differ from the harmonic means of the displayed precision and recall. We retain the reported values. The table does not specify how these differences arose.</p>')
 })
 const modal=$('dialog'),picture=$('dialog img')
 function zoom(large){

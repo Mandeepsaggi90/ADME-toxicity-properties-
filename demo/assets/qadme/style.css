@@ -236,3 +236,15 @@ figure button{padding:20px 6px 7px}figcaption,summary{padding:12px;font-size:14p
 @media(max-width:1020px){.chartPair{grid-template-columns:1fr}.rocPanel svg{max-width:490px}}
 @media(max-width:650px){.scoreHeader{display:block}.meanBadge{margin-top:15px;display:flex;align-items:center;justify-content:space-around;padding:12px}.meanBadge b{font-size:25px}.sourceFiles{grid-template-columns:1fr}.chartPair>section{padding:11px}.foldGrid>div{font-size:11px;grid-template-columns:38px repeat(4,1fr);gap:3px}.rowScores b{font-size:21px}.rowScores>div{padding:10px}.foldGrid span{padding:7px 1px}}
 @media(prefers-reduced-motion:reduce){#playFolds{display:none}}
+
+.sourceLink{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#archive .paperTag{display:block;font-size:12px;font-weight:700}
+.fromPaper{border:1px solid #c5c3ef;background:#f5f4ff}
+.dataNotes{padding:0 20px;margin:18px 0}
+.dataNotes summary{padding:16px 0}
+.dataNotes p{font-size:15px;margin-bottom:14px}
+.metricNote{padding:14px;background:#fff6e6;border-radius:8px;margin-top:16px}
+#archiveTask{margin-bottom:4px}
+#archive td{vertical-align:middle}
+#archive button:has(.paperTag){padding:6px 10px}
+@media(min-width:651px) and (max-width:980px){.bars{grid-template-columns:repeat(2,1fr)}}

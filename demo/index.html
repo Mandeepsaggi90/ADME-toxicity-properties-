@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QADME-Tox | Quantum Machine Learning Predicting ADME-Tox Properties in Drug Discovery</title>
 <meta name="description" content="Explore the four-stage QADME-Tox workflow, an interactive quantum kernel, and published comparisons of molecular property classifiers in JCIM.">
-<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm4"><script defer src="assets/qadme/metrics.js"></script><script defer src="assets/qadme/page.js?v=qsvm4"></script><script defer src="assets/qadme/molecules.js"></script>
-<script defer src="assets/qadme/inference.js?v=qsvm4"></script><script defer src="assets/qadme/models.js?v=qsvm4"></script><script defer src="assets/qadme/archive.js?v=qsvm4"></script><script defer src="assets/qadme/lab.js?v=qsvm4"></script></head>
+<link rel="stylesheet" href="assets/qadme/style.css?v=qsvm5"><script defer src="assets/qadme/metrics.js?v=qsvm5"></script><script defer src="assets/qadme/page.js?v=qsvm5"></script><script defer src="assets/qadme/molecules.js"></script>
+<script defer src="assets/qadme/inference.js?v=qsvm5"></script><script defer src="assets/qadme/models.js?v=qsvm5"></script><script defer src="assets/qadme/archive.js?v=qsvm5"></script><script defer src="assets/qadme/lab.js?v=qsvm5"></script></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M6 13L18 6l12 7v14l-12 6L6 26zM6 26l24-13M18 6v27" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="13" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="30" cy="13" r="5" fill="#0097b4"/><circle cx="30" cy="27" r="4"/><circle cx="18" cy="33" r="4"/><circle cx="6" cy="26" r="5" fill="#0097b4"/></svg>QADME-Tox</a>
 <div id="links"><a href="#framework">Framework</a><a href="#methods">Methods</a><a href="#kernel">QSVM demo</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
@@ -71,25 +71,30 @@
 <div class="row lessonFoot"><button id="previousStep">← Back</button><button id="nextStep"></button></div>
 </div>
 <div class="row labLinks"><button id="explore">Explore other records →</button><a id="csvSource" target="_blank" rel="noopener">Source CSV ↗</a></div>
-<p class="fine">We trained one new SVM per dataset on the training split using an ideal two-qubit ZZ kernel. The published experiments below used different evaluation protocols. These predictions illustrate the method and cannot establish drug safety.</p>
+<p class="fine">We trained one new SVM per dataset on the training split using an ideal two-qubit ZZ kernel. The demo uses class weights and the repository train/test split. The paper describes SMOTE resampling for HIA, CARC and CYP2D6 and evaluates with four-fold cross-validation. These predictions illustrate the method and cannot establish drug safety.</p>
 </div></section>
 <section class="wrap chapter" id="labResults">
 <small>Demo model &nbsp; / &nbsp; Ideal two-qubit statevector</small><h2>How often was the model correct?</h2>
-<p>Accuracy counts how many predictions matched the dataset labels. Select a dataset to update the demo results and simulator archive below.</p>
+<p>Accuracy counts how many predictions matched the dataset labels. Select a dataset to inspect the new two-qubit demo models. The archive and published results have their own selectors.</p>
 <div id="demoTabs" class="picker" role="group" aria-label="Demo results dataset"></div>
 <div id="splitResults"></div>
-<div id="simulatorArchive"><small>Archived experiments &nbsp; / &nbsp; Saved CSV results</small>
+<div id="simulatorArchive"><small>Archived experiments &nbsp; / &nbsp; Simulator CSVs and published Table 2</small>
 <h2>How did accuracy vary by simulator?</h2>
-<p>Each column gives the number of PCA features used to represent a molecule. Select a cell to inspect the saved scores and ROC curves. These historical evaluations are separate from the interactive demo above.</p>
+<p>Each column gives the number of PCA features used to represent a molecule. Select a cell to see its source. Values marked <b>Table 2</b> come from the paper. The other scores come from local simulator files. The paper and archive may use different runs, so compare them with care.</p>
 <div class="simGuide"><div><b>Statevector</b>Calculates ideal quantum probabilities directly.</div><div><b>QASM</b>Estimates probabilities by repeating simulated measurements.</div><div><b>Noisy QASM</b>Includes simulated device errors in those measurements.</div></div>
-<label>Archived dataset <select id="archiveTask"><option>HIA</option><option>CARC</option><option>DILI</option><option>CYP2D6</option></select></label><div id="archive"></div><div id="archiveDetail" aria-live="polite"></div>
+<label>Archived dataset <select id="archiveTask" autocomplete="off"><option selected>HIA</option><option>CARC</option><option>DILI</option></select></label><div id="archive"></div><div id="archiveDetail" aria-live="polite"></div>
 </div>
+<details class="dataNotes"><summary>Why can the paper, simulator files and demo differ?</summary>
+<p><b>Published study.</b> Table 2 reports accuracy, precision, recall and F-score for one configuration. The paper also compares ROC AUC, which measures how well the model ranks the two classes across thresholds.</p>
+<p><b>Local experiments.</b> The saved files lack run identifiers that would tie them to the manuscript. For example, the HIA 16-feature statevector file gives a mean-curve AUC of 0.9448, while the article reports 0.954. The archive keeps the file value.</p>
+<p><b>Demo.</b> The HIA model learns from 404 records and evaluates 116 held-out records. The repository’s separate 16-component label file contains 672 rows, including 448 positives. Section IV.A of the paper lists 432 positives and 224 negatives after resampling. We cannot reconcile these counts from the files alone.</p>
+</details>
 <a class="studyLink" href="#findings">Compare the paper’s ROC curves and F-scores ↓</a>
 </section>
 <section class="wrap chapter" id="results">
-<div class="heading reveal"><small>04 &nbsp; / &nbsp; Published results</small><h2>Performance across four endpoints</h2><p>With 16 features and simulated noise, the classifier recorded its highest mean accuracy on intestinal absorption and its highest mean F-score on carcinogenicity. Select a task to inspect the four folds.</p></div>
+<div class="heading reveal"><small>04 &nbsp; / &nbsp; Published results</small><h2>Table 2 · Noisy QASM with 16 features</h2><p>The study tested 2, 4, 8 and 16 PCA features. Table 2 gives all four metrics for each fold only for the 16-feature noisy QASM experiment. Select an endpoint below, or <a class="sourceLink" href="#findings">see Figures 4–6</a> for comparisons across feature counts and simulators.</p></div>
 <div class="resultsBox"><div id="endpoints" class="picker" role="group" aria-label="Prediction task"></div><div id="measurements" aria-live="polite"></div></div>
-<p class="fine">Table 2 · QSVC with 16 features on the noisy QASM simulator. Means are arithmetic averages of the four published fold scores. Each F-score is taken directly from the paper.</p>
+<p class="fine"><a class="sourceLink" href="https://doi.org/10.1021/acs.jcim.3c01079">Bhatia, Saggi &amp; Kais (2023), Table 2, p. 6480 ↗</a> · Fold values are transcribed directly. Each mean gives equal weight to the four printed values. Percentages are rounded from the unrounded means.</p>
 <div class="figures" id="findings"></div>
 <div class="split conclusion reveal"><h2>Where did the quantum classifier help?</h2><div><p>In the simulations, the model separated the classes more reliably for CARC and HIA than for CYP2D6. The hardware comparison used 8 and 16 input features on IBMQ Guadalupe.</p><p>The result depended on the task and the feature budget. The classical SVC achieved better overall mean ROC AUC with the full 2,048-bit RDKit fingerprints. These experiments do not establish a general quantum advantage.</p></div></div>
 </section>

@@ -40,3 +40,7 @@ Paper figures and cover retain their original attribution and rights. Molecular 
 The four displayed scores follow the source file order. Accuracy means use unrounded values with equal weight. The animation illustrates the four-fold protocol. The original CSVs do not identify the folds, so no individual curve is paired with an accuracy row. HIA accuracy is inferred from column order and complementary errors. Files with extra rows have no summary mean.
 
 For each available companion mftpr file, archive.py checks the trapezoidal area of all four ROC traces and the saved mean trace against mauc before exporting coordinates to archive.js. The mean-curve AUC is distinct from classification accuracy.
+
+## Published table and simulator archive
+
+The archive defaults to HIA and includes only tasks with local simulator CSVs. For noisy QASM with 16 features, the three cells marked Table 2 reuse the four accuracy values per endpoint in metrics.js. CYP2D6 remains available in the published table and demo. The archive uses the paper’s 2, 4, 8 and 16 feature grid. See SOURCES.md in the demo folder for discrepancies and limits. Run node demo/assets/qadme/code/check-results.cjs from the repository root to check the result renderers.

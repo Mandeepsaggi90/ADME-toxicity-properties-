@@ -100,7 +100,7 @@ row.onchange=()=>show(stage)
 const keys=Object.keys(qModels)
 function syncResults(){
  $('#demoTabs').children[keys.indexOf(task.value)].click()
- $('#endpoints').children[endpoints.indexOf(task.value)].click()
+
 }
 function matrix(d,label){
  const [[tn,fp],[fn,tp]]=d.cm
@@ -149,11 +149,8 @@ function bindCharts(){
  })
 }
 buttons($('#demoTabs'),keys,i=>{
- const t=keys[i],m=qModels[t], saved=savedRuns[t]
- $('#archiveTask').value=t
+ const t=keys[i],m=qModels[t]
  $('#splitResults').innerHTML=`<p>${names[t]} · Teal cells show correct predictions. Orange cells show errors. Percentages run across each row.</p><div class="matrixPair">${matrix(m.train,'Training')+matrix(m.test,'Held-out test')}</div><p class="fine">Training scores describe examples used to fit the model. Test scores measure performance on unseen rows. The explorer shows eight examples per split, while these matrices include every evaluated row. ${m.excluded?'One CARC test structure also appeared in training and was excluded.':''} ${hint[t]}</p>`
- const simulators={sv:'Statevector',qasm:'QASM',qasmnoise:'Noisy QASM'}
- $('#archiveDetail').textContent=''
  $('#splitResults').insertAdjacentHTML('beforeend',`<h3>Inspect a test prediction · ${t}</h3><div class="sampleStrip">${m.test.examples.map((r,j)=>{
   const y=infer(m,r.a).label
   return `<button data-example="${j}"><img loading="lazy" src="${base}images/${r.img}" alt=""><b>${molecule(r,t)}</b>Predicted ${y} · Label ${r.y}<span class="${y===r.y?'':'miss'}">${y===r.y?'✓ Correct':'× Incorrect'} ↗</span></button>`
@@ -164,18 +161,39 @@ buttons($('#demoTabs'),keys,i=>{
   if(guided){guided=false;$('#labControls').hidden=false;$('#explore').textContent='↻ Restart guided example'}
   task.value=t;split.value='test';refresh();row.value=btn.dataset.example;openPrediction()
  }
- const widths=[2,4,8,16,24].filter(n=>n!==24||saved?.sv?.[n])
- $('#archive').innerHTML=saved?`<div class="scroll"><table><thead><tr><th>${t}</th>${widths.map(n=>'<th>'+n+' features</th>').join('')}</tr></thead><tbody>${[['sv','Statevector'],['qasm','QASM'],['qasmnoise','Noisy QASM']].map(([s,name])=>`<tr><th>${name}</th>${widths.map(n=>{
-  const a=saved[s]?.[n]
-  if(!a)return '<td>—</td>'
+})
+function renderArchive(t){
+ const saved=savedRuns[t]
+ const simulators={sv:'Statevector',qasm:'QASM',qasmnoise:'Noisy QASM'}
+ const widths=[2,4,8,16]
+ const published=(s,n)=>s==='qasmnoise' && Number(n)===16
+ const data=(s,n)=>published(s,n)?table2[t][0].map(Number):saved[s][n]
+ const labels=(s,n)=>published(s,n)?paperMean(table2[t][0]).percent:precise(data(s,n).reduce((a,b)=>a+b,0)/4)
+ $('#archiveTask').value=t
+ $('#archive').innerHTML=`<div class="scroll"><table><thead><tr><th>${t}</th>${widths.map(n=>'<th>'+n+' features</th>').join('')}</tr></thead><tbody>${Object.entries(simulators).map(([s,name])=>`<tr><th>${name}</th>${widths.map(n=>{
+  const a=data(s,n)
   const mean=a.reduce((a,b)=>a+b,0)/a.length
-  return `<td><button data-run="${s},${n}" class="backend-${s}" style="--depth:${a.length===4 ? .12+Math.max(0,mean-.5)*.66:.06}">${a.length===4?pct(mean):a.length+' rows*'}</button></td>`
- }).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">— No file available. * Extra rows have no verified grouping, so no mean is shown. The archive includes runs outside the paper’s feature grid. Headerless files use the first column as accuracy.</p>`:'<p>No CYP2D6 simulator CSVs were supplied. See Table 2 below for the published noisy QASM results.</p>'
+  const caption=a.length===4?labels(s,n):a.length+' scores*'
+  return `<td><button data-run="${s},${n}" aria-label="${t} · ${name} · ${n} features · ${caption} · ${published(s,n)?'Table 2':'CSV'}" class="backend-${s}" style="--depth:${a.length===4 ? .12+Math.max(0,mean-.5)*.66:.06}">${caption}${published(s,n)?'<span class="paperTag">Table 2</span>':''}</button></td>`
+ }).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">Mean accuracy across four scores · ${t==='HIA'?'* Two HIA files have extra rows with unverified grouping. Select either cell to inspect its individual scores.':''} The 16-feature noisy QASM values come directly from published folds.</p>`
  $('#archive').onclick=e=>{
-  if(!e.target.dataset.run)return
-  const [s,n]=e.target.dataset.run.split(',')
-  const values=saved[s][n],mean=values.reduce((a,b)=>a+b,0)/values.length
-  $('#archive').querySelectorAll('[data-run]').forEach(btn=>btn.setAttribute('aria-pressed',btn===e.target))
+  const btn=e.target.closest('[data-run]')
+  if(!btn)return
+  const [s,n]=btn.dataset.run.split(',')
+  const values=data(s,n),mean=values.reduce((a,b)=>a+b,0)/values.length
+  $('#archive').querySelectorAll('[data-run]').forEach(el=>el.setAttribute('aria-pressed',el===btn))
+  if(published(s,n)){
+   $('#archiveDetail').innerHTML=`<div class="fileBreakdown fromPaper">
+    <div class="scoreHeader"><div><small>Published Table 2 · ${t} · Noisy QASM · 16 PCA features</small>
+    <h3>${names[t]}</h3><p>The paper reports these four test accuracies from four-fold cross-validation with simulated noise (error probability 0.05).</p></div>
+    <div class="meanBadge"><b>${labels(s,n)}</b>Mean accuracy</div></div>
+    <div class="rowScores">${values.map((v,j)=>`<div class="shade${j}">Fold ${j+1}<b>${precise(v)}</b><span><i style="width:${100*v}%"></i></span></div>`).join('')}</div>
+    <p class="calc">(${table2[t][0].join(' + ')}) ÷ 4 = ${mean.toFixed(5).replace(/0+$/,'')} · ${labels(s,n)} accuracy</p>
+    <a class="studyLink" id="paperJump" href="#results">See all four published metrics for ${t} ↓</a>
+   </div>`
+   $('#paperJump').onclick=()=>$('#endpoints').children[endpoints.indexOf(t)].click()
+   return
+  }
   const curves=savedROC[`${t}-${s}-${n}`],four=values.length===4
   const file=t.toLowerCase()+'_'+s+'_'+n+'comp_results.csv'
   $('#archiveDetail').innerHTML=`<div class="fileBreakdown">
@@ -183,7 +201,7 @@ buttons($('#demoTabs'),keys,i=>{
   <h3>${names[t]}</h3><p>Accuracy is the fraction of predictions that matched the recorded class in each evaluation.</p></div>
   <div class="meanBadge"><b>${four?precise(mean):values.length+' rows'}</b>${four?'Mean accuracy':'Grouping unknown'}</div></div>
   <div class="rowScores">${values.map((value,j)=>`<div class="shade${j%4}">Saved score ${j+1}<b>${precise(value)}</b><span><i style="width:${100*value}%"></i></span></div>`).join('')}</div>
-  <p class="calc">${four?`<b>How we got ${pct(mean)}</b> &nbsp; We added the four unrounded accuracy values and divided by four. The table rounds the mean to one decimal place.`:'The file contains extra rows with no verified grouping. We show every score in file order and leave the mean blank.'}</p>
+  <p class="calc">${four?`<b>How we got ${precise(mean)}</b> &nbsp; We added the four unrounded accuracy values and divided by four. The table rounds the mean to two decimal places.`:'The file contains extra rows with no verified grouping. We show every score in file order and leave the mean blank.'}</p>
   <p class="fine">${four&&curves?'Four scores and four individual ROC curves are consistent with the paper’s four-fold method. The files contain no fold IDs, so the score order and curve order cannot be linked.':'The scores appear in file order. No fold assignments are available.'} These are group results. They cannot tell us the prediction for a particular molecule.</p>
   <div class="sourceFiles"><div>Accuracy · column 1<code>${file}</code></div>${curves?`<div>ROC coordinates and AUC<code>${t.toLowerCase()}_${n}comp_${s}_mftpr.csv</code></div>`:''}</div>
   ${t==='HIA'?'<p class="fine">The HIA file has no header. We interpret column 1 as accuracy because column 2 is its complement and the labeled CARC and DILI files use this order.</p>':''}
@@ -191,14 +209,14 @@ buttons($('#demoTabs'),keys,i=>{
   bindCharts()
  }
  $('#archive').querySelector('[data-run="sv,2"]')?.click()
- $('#endpoints').children[endpoints.indexOf(t)].click()
-})
+}
 function openPrediction(){
  show(4)
  $('.lesson').scrollIntoView({behavior:'instant'})
 }
 $('#jumpPrediction').onclick=e=>{e.preventDefault();openPrediction()}
-$('#archiveTask').onchange=e=>$('#demoTabs').children[keys.indexOf(e.target.value)].click()
+$('#archiveTask').onchange=e=>renderArchive(e.target.value)
+renderArchive('HIA')
 task.value='HIA'
 split.value='test'
 refresh()
